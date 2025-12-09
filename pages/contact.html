@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact – Finance Tracker</title>
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/materialize.min.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body>
+    <!-- Top Nav: Home | About | Contact -->
+    <nav class="z-depth-0">
+      <div class="nav-wrapper container">
+        <a href="/index.html" class="brand-logo">Finance Tracker</a>
+        <a
+          href="#"
+          data-target="mobile-menu"
+          class="sidenav-trigger right hide-on-large-only"
+        >
+          <i class="material-icons">menu</i>
+        </a>
+        <ul class="right hide-on-med-and-down">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/pages/about.html">About</a></li>
+          <li class="active"><a href="/pages/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <ul class="sidenav" id="mobile-menu">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/about.html">About</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-spacer"></div>
+
+    <div class="container section">
+      <!-- Contact Information -->
+      <div class="card z-depth-0">
+        <div class="card-content">
+          <span class="card-title">Get in Touch</span>
+          <p>Have questions, feedback, or need support? We'd love to hear from you! Reach out to us through any of the following channels.</p>
+        </div>
+      </div>
+
+      <!-- Contact Methods -->
+      <div class="row contact-cards-row" style="margin-top: 24px;">
+        <div class="col s12 m6">
+          <div class="card z-depth-0">
+            <div class="card-content">
+              <span class="card-title">
+                <i class="material-icons orange-text">email</i> Email
+              </span>
+              <p>Send us an email and we'll get back to you as soon as possible.</p>
+              <p style="margin-top: 16px;">
+                <a href="mailto:support@financetracker.app" class="orange-text">
+                  <strong>support@financetracker.app</strong>
+                </a>
+              </p>
+              <p>
+                <a href="mailto:info@financetracker.app" class="orange-text">
+                  info@financetracker.app
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m6">
+          <div class="card z-depth-0">
+            <div class="card-content">
+              <span class="card-title">
+                <i class="material-icons orange-text">support_agent</i> Support
+              </span>
+              <p>Need help with the app? Our support team is here to assist you.</p>
+              <p style="margin-top: 16px;">
+                <strong>Response Time:</strong> Within 24 hours<br>
+                <strong>Hours:</strong> Monday - Friday, 9 AM - 5 PM EST
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="card z-depth-0" style="margin-top: 24px;">
+        <div class="card-content">
+          <span class="card-title">Send us a Message</span>
+          <form id="contact-form">
+            <div class="row">
+              <div class="input-field col s12 m6">
+                <input id="contact-name" type="text" class="validate" required>
+                <label for="contact-name">Your Name</label>
+              </div>
+              <div class="input-field col s12 m6">
+                <input id="contact-email" type="email" class="validate" required>
+                <label for="contact-email">Your Email</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-field col s12">
+                <input id="contact-subject" type="text" class="validate" required>
+                <label for="contact-subject">Subject</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-field col s12">
+                <textarea id="contact-message" class="materialize-textarea" required></textarea>
+                <label for="contact-message">Your Message</label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col s12">
+                <button type="submit" class="btn orange waves-effect waves-light">
+                  <i class="material-icons left">send</i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Additional Information -->
+      <div class="card z-depth-0" style="margin-top: 24px;">
+        <div class="card-content">
+          <span class="card-title">Additional Information</span>
+          <div class="row">
+            <div class="col s12 m4">
+              <h6><i class="material-icons orange-text">location_on</i> Location</h6>
+              <p>Available Worldwide</p>
+              <p style="font-size: 0.9em; color: #666;">Finance Tracker is a web-based application accessible from anywhere with an internet connection.</p>
+            </div>
+            <div class="col s12 m4">
+              <h6><i class="material-icons orange-text">schedule</i> Availability</h6>
+              <p>24/7 Access</p>
+              <p style="font-size: 0.9em; color: #666;">Access your finances anytime, anywhere. The app works offline, so you're never without access to your data.</p>
+            </div>
+            <div class="col s12 m4">
+              <h6><i class="material-icons orange-text">update</i> Updates</h6>
+              <p>Regular Improvements</p>
+              <p style="font-size: 0.9em; color: #666;">We continuously work on improving Finance Tracker with new features and enhancements based on user feedback.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/materialize.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        M.Sidenav.init(document.querySelectorAll(".sidenav"));
+        M.updateTextFields();
+        
+        // Handle contact form submission
+        const contactForm = document.getElementById("contact-form");
+        if (contactForm) {
+          contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("contact-name").value;
+            const email = document.getElementById("contact-email").value;
+            const subject = document.getElementById("contact-subject").value;
+            const message = document.getElementById("contact-message").value;
+            
+            // In a real app, this would send the data to a server
+            // For now, we'll just show a success message
+            M.toast({
+              html: `Thank you, ${name}! Your message has been received. We'll get back to you soon.`,
+              classes: "green darken-2",
+              displayLength: 5000
+            });
+            
+            // Reset form
+            contactForm.reset();
+            M.updateTextFields();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
